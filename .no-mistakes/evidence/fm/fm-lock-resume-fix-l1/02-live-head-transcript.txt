@@ -1,0 +1,15 @@
+harness: 2.1.311 (Claude Code) bin: /home/liam/.no-mistakes/worktrees/9460a12c9cc4/01M5XAHZ5D2GH3072B28VMZS3S/bin
+PASS owner SessionStart acquires the lock and records id+publisher+identity :: rc=0 lock=899237 sidecar=['1df78ca1-23ef-4820-98de-457ff036ad7d', '899237', 'linux-starttime=165215580 cmdline-hex=636c61756465002d2d6d6f64656c006861696b75002d2d73657474696e672d736f75726365730070726f6a656374002d2d73657474696e6773002f746d702f666d2d6c61622e7a7866735f5f6f792f73657474696e67732e6a736f6e002d2d7374726963742d6d63702d636f6e66696700']
+PASS owner Stop guard treats the owner as owner (no foreign-owner diagnostic) :: owned_by_self=True guard rc=0 foreign=no
+PASS second session start is refused (different id, no remedy line) :: rc=1 stderr='error: another live firstmate session holds the lock (pid 899237, session 1df78ca1-23ef-4820-98de-457ff036ad7d); operate read-only until resolved'
+PASS second session Stop (different id): foreign diagnostic without remedy, auto-arm inert :: owned_by_self=False guard rc=0 autoarm rc=0 unchanged=True
+PASS in-session /resume <owner-id> while owner lives: lock refused with remedy, nothing moved :: id_matches_owner=True rc=1 stderr='error: another live firstmate session holds the lock (pid 899237, session 1df78ca1-23ef-4820-98de-457ff036ad7d); operate read-only until resolved\nerror: If this is a second process resuming the owner conversation, exit it; otherwise restart the main session.' changed={}
+PASS resumed second Stop: foreign diagnostic + remedy, auto-arm inert, lock/lease/rewake unchanged :: owned_by_self=False hook_env_id_matches_owner=True guard rc=0 foreign=True remedy=True autoarm rc=0 changed={}
+PASS new process `claude --resume <owner-id>` while owner lives: refused with remedy, nothing moved :: source=resume id_matches_owner=True rc=1 changed={}
+PASS `--resume` process Stop: foreign diagnostic + remedy, auto-arm inert :: owned_by_self=False guard rc=0 autoarm rc=0 changed={}
+PASS new process `claude --continue` into the owner conversation: refused with remedy, nothing moved :: source=resume id_matches_owner=True rc=1 changed={}
+PASS `--continue` process Stop: foreign diagnostic + remedy, auto-arm inert :: owned_by_self=False guard rc=0 autoarm rc=0 changed={}
+PASS owner /clear keeps ownership: rc 0, lock pid unchanged, sidecar re-keyed to the new id :: rc=0 new_id=True lock=899237 sidecar_id_is_new=True
+PASS after the owner exits, an orderly restart (`claude --resume <id>`) acquires the lock :: rc=0 lock=905901 restart_pid=905901
+lab removed: True
+SUMMARY head-f5b456b8 12/12 checks passed error=none

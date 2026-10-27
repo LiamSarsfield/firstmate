@@ -1,0 +1,10 @@
+harness: 2.1.311 (Claude Code) bin: /tmp/fm-base.p3lRpJ/bin
+PASS owner acquires under the OLD scripts with a legacy id-only sidecar :: rc=0 sidecar=['b51103d2-56d5-4867-ac9a-d1524fbddec4']
+PASS after upgrade, a second session start is refused :: rc=1
+PASS after upgrade, /resume <owner-id> over the legacy id-only sidecar is refused with remedy; nothing moved :: rc=1 stderr='error: another live firstmate session holds the lock (pid 1105459, session b51103d2-56d5-4867-ac9a-d1524fbddec4); operate read-only until resolved\nerror: If this is a second process resuming the owner conversation, exit it; otherwise restart the main session.' changed={}
+PASS after upgrade, the resumed second Stop is foreign + remedy and auto-arm stays inert :: owned_by_self=False guard rc=0 autoarm rc=0 changed={}
+PASS the attached owner still owns through ancestry after the upgrade (no foreign diagnostic) :: owned_by_self=True guard rc=0
+PASS the owner's next Stop upgrades the sidecar to id+publisher+identity, keeps its mtime and the lock :: sidecar_lines=3 publisher=1105459 mtime_kept=True autoarm rc=2
+PASS after the sidecar upgrade, the resumed second process is still foreign + remedy :: owned_by_self=False guard rc=0 autoarm rc=0
+lab removed: True
+SUMMARY upgrade-base-to-head 7/7 checks passed error=none

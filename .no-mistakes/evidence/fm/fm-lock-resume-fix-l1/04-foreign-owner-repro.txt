@@ -1,0 +1,27 @@
+SETUP live synthetic owner= 949827 lock= 949827
+second-session acquisition rc=0 stdout='lock_rc=1\n' stderr='error: another live firstmate session holds the lock (pid 949827); operate read-only until resolved\n'
+nonowner autoarm rc=0 stdout='autoarm_rc=0\n' stderr=''
+nonowner stop 1 rc=0 stdout='{"systemMessage":"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 949827). Allowing this turn to end safely; the owning session must restore supervision."}\n' stderr=''
+nonowner stop 2 rc=0 stdout='{"systemMessage":"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 949827). Allowing this turn to end safely; the owning session must restore supervision."}\n' stderr=''
+nonowner stop 3 rc=0 stdout='{"systemMessage":"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 949827). Allowing this turn to end safely; the owning session must restore supervision."}\n' stderr=''
+nonowner stop 4 rc=0 stdout='{"systemMessage":"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 949827). Allowing this turn to end safely; the owning session must restore supervision."}\n' stderr=''
+nonowner stop 5 rc=0 stdout='{"systemMessage":"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 949827). Allowing this turn to end safely; the owning session must restore supervision."}\n' stderr=''
+FIXED repeated non-owner Stops: all five ended safely
+fresh-beat-only counterfactual rc=0 stdout='{"systemMessage":"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 949827). Allowing this turn to end safely; the owning session must restore supervision."}\n' stderr=''
+COUNTERFACTUAL dead original owner: watcher= 951556
+replacement-owned healthy watcher rc=0 stdout='' stderr=''
+same-session acquisition rc=1 pid=952191 output='error: another live firstmate session holds the lock (pid 951871, session synthetic-same); operate read-only until resolved\nerror: If this is a second process resuming the owner conversation, exit it; otherwise restart the main session.\n'
+other-session acquisition rc=0 stdout='lock_rc=1\n' stderr='error: another live firstmate session holds the lock (pid 951871, session synthetic-same); operate read-only until resolved\n'
+same-session stop rc=0 stdout='{"systemMessage":"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 951871). Allowing this turn to end safely; the owning session must restore supervision. If this is a second process resuming the owner conversation, exit it; otherwise restart the main session."}\n' stderr=''
+other-session stop rc=0 stdout='{"systemMessage":"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 951871). Allowing this turn to end safely; the owning session must restore supervision."}\n' stderr=''
+FIXED a second live model loop remains foreign after resuming the owner's conversation
+dead-publisher stop rc=0 stdout='{"systemMessage":"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 951871). Allowing this turn to end safely; the owning session must restore supervision. If this is a second process resuming the owner conversation, exit it; otherwise restart the main session."}\n' stderr=''
+FIXED an exited publisher cannot transfer a live frontend's lock, leases, or rewake
+reused publisher pid rc=0 stdout='lock_rc=1\n{"systemMessage":"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 951871). Allowing this turn to end safely; the owning session must restore supervision. If this is a second process resuming the owner conversation, exit it; otherwise restart the main session."}\nautoarm_rc=0\n' stderr='error: another live firstmate session holds the lock (pid 951871, session synthetic-same); operate read-only until resolved\nerror: If this is a second process resuming the owner conversation, exit it; otherwise restart the main session.\n'
+FIXED a reused publisher pid number cannot transfer a live frontend's lock, leases, or rewake
+single owner, no autoarm firing rc=0 stdout='lock acquired: harness pid 954259\nsingle_owner_verified=1\nsingle_owner_guard_rc=2\n' stderr='●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n●  TURN WOULD END BLIND - SUPERVISION IS OFF\n●  1 task(s) in flight, but no live watcher holds this home lock (last beat: 608s ago).\n●  The Stop-owned auto-arm did not claim this home either, so recovery is NOT already under way.\n●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.\n●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n'
+COMPLETE
+
+real	0m9.173s
+user	0m2.675s
+sys	0m5.464s

@@ -1,0 +1,398 @@
+{
+ "label": "upgrade-base-to-head",
+ "bin": "/tmp/fm-base.p3lRpJ/bin",
+ "steps": [
+  {
+   "name": "owner acquires under the OLD scripts with a legacy id-only sidecar",
+   "ok": true,
+   "observed": "rc=0 sidecar=['b51103d2-56d5-4867-ac9a-d1524fbddec4']",
+   "detail": {
+    "event": "SessionStart",
+    "source": "startup",
+    "payload_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "env_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "claude_pid": "1105459",
+    "ancestry": [
+     "1105583:python3",
+     "1105580:sh",
+     "1105459:claude",
+     "1105458:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": null,
+     "lock_session": null,
+     "lease": null,
+     "epoch": null,
+     "hashes": {
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "fm_lock": {
+     "rc": 0,
+     "stdout": "lock acquired: harness pid 1105459\n",
+     "stderr": ""
+    },
+    "after": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n",
+     "lease": null,
+     "epoch": null,
+     "hashes": {
+      ".lock": "2bec6e211aee",
+      ".lock-session": "40ae206d55fc",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "after upgrade, a second session start is refused",
+   "ok": true,
+   "observed": "rc=1",
+   "detail": {
+    "event": "SessionStart",
+    "source": "startup",
+    "payload_session_id": "9878769e-067d-420c-a4c6-deead7889210",
+    "env_session_id": "9878769e-067d-420c-a4c6-deead7889210",
+    "claude_pid": "1106354",
+    "ancestry": [
+     "1106776:python3",
+     "1106774:sh",
+     "1106354:claude",
+     "1105458:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=1105459 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "88baf21f02bc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "40ae206d55fc",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "fm_lock": {
+     "rc": 1,
+     "stdout": "",
+     "stderr": "error: another live firstmate session holds the lock (pid 1105459, session b51103d2-56d5-4867-ac9a-d1524fbddec4); operate read-only until resolved\n"
+    },
+    "after": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=1105459 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "88baf21f02bc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "40ae206d55fc",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "after upgrade, /resume <owner-id> over the legacy id-only sidecar is refused with remedy; nothing moved",
+   "ok": true,
+   "observed": "rc=1 stderr='error: another live firstmate session holds the lock (pid 1105459, session b51103d2-56d5-4867-ac9a-d1524fbddec4); operate read-only until resolved\\nerror: If this is a second process resuming the owner conversation, exit it; otherwise restart the main session.' changed={}",
+   "detail": {
+    "event": "SessionStart",
+    "source": "resume",
+    "payload_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "env_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "claude_pid": "1106354",
+    "ancestry": [
+     "1107463:python3",
+     "1107462:sh",
+     "1106354:claude",
+     "1105458:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=1105459 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "88baf21f02bc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "40ae206d55fc",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "fm_lock": {
+     "rc": 1,
+     "stdout": "",
+     "stderr": "error: another live firstmate session holds the lock (pid 1105459, session b51103d2-56d5-4867-ac9a-d1524fbddec4); operate read-only until resolved\nerror: If this is a second process resuming the owner conversation, exit it; otherwise restart the main session.\n"
+    },
+    "after": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=1105459 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "88baf21f02bc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "40ae206d55fc",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "after upgrade, the resumed second Stop is foreign + remedy and auto-arm stays inert",
+   "ok": true,
+   "observed": "owned_by_self=False guard rc=0 autoarm rc=0 changed={}",
+   "detail": {
+    "event": "UserPromptSubmit",
+    "source": null,
+    "payload_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "env_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "claude_pid": "1106354",
+    "ancestry": [
+     "1108585:python3",
+     "1108582:sh",
+     "1106354:claude",
+     "1105458:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=1105459 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "88baf21f02bc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "40ae206d55fc",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "guard": {
+     "rc": 0,
+     "stdout": "{\"systemMessage\":\"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 1105459). Allowing this turn to end safely; the owning session must restore supervision. If this is a second process resuming the owner conversation, exit it; otherwise restart the main session.\"}\n",
+     "stderr": ""
+    },
+    "owned_by_self": false,
+    "autoarm": {
+     "rc": 0,
+     "stdout": "",
+     "stderr": ""
+    },
+    "after": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=1105459 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "88baf21f02bc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "40ae206d55fc",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "the attached owner still owns through ancestry after the upgrade (no foreign diagnostic)",
+   "ok": true,
+   "observed": "owned_by_self=True guard rc=0",
+   "detail": {
+    "event": "UserPromptSubmit",
+    "source": null,
+    "payload_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "env_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "claude_pid": "1105459",
+    "ancestry": [
+     "1109633:python3",
+     "1109631:sh",
+     "1105459:claude",
+     "1105458:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=1105459 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "88baf21f02bc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "40ae206d55fc",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "guard": {
+     "rc": 0,
+     "stdout": "",
+     "stderr": ""
+    },
+    "owned_by_self": true,
+    "after": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=1105459 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "88baf21f02bc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "40ae206d55fc",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "the owner's next Stop upgrades the sidecar to id+publisher+identity, keeps its mtime and the lock",
+   "ok": true,
+   "observed": "sidecar_lines=3 publisher=1105459 mtime_kept=True autoarm rc=2",
+   "detail": {
+    "event": "UserPromptSubmit",
+    "source": null,
+    "payload_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "env_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "claude_pid": "1105459",
+    "ancestry": [
+     "1109925:python3",
+     "1109924:sh",
+     "1105459:claude",
+     "1105458:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=1105459 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "88baf21f02bc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "40ae206d55fc",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "guard": {
+     "rc": 0,
+     "stdout": "",
+     "stderr": ""
+    },
+    "owned_by_self": true,
+    "autoarm": {
+     "rc": 2,
+     "stdout": "",
+     "stderr": "firstmate watcher auto-arm FAILED - the Stop-owned automatic supervision mechanism is broken after 2 bounded attempts, and no live watcher with a fresh beacon was verified.\nwatcher: FAILED - refusing to arm from a disposable validation checkout: /tmp/fm-lab.lfiv5pod/home/bin\nThe supervision host (docs/supervision-host.md) ran these cycles; its last one exited 0 without a wake.\nDo not launch a manual background arm from this notice; investigate the automatic Stop hook and watcher startup before ending blind.\n"
+    },
+    "after": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n1105459\nlinux-starttime=165273005 cmdline-hex=636c61756465002d2d6d6f64656c006861696b75002d2d73657474696e672d736f75726365730070726f6a656374002d2d73657474696e6773002f746d702f666d2d6c61622e6c66697635706f642f73657474696e67732e6a736f6e002d2d7374726963742d6d63702d636f6e66696700\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=8 owner_pid=1110229 outcome=failed updated_at=1793061278\nlinux-starttime=165273777 cmdline-hex=62617368002f746d702f666d2d6c61622e6c66697635706f642f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "5b43a06c963c",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "7d6dcf83e311",
+      ".supervision-host.log": "b832122ff382",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "after the sidecar upgrade, the resumed second process is still foreign + remedy",
+   "ok": true,
+   "observed": "owned_by_self=False guard rc=0 autoarm rc=0",
+   "detail": {
+    "event": "UserPromptSubmit",
+    "source": null,
+    "payload_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "env_session_id": "b51103d2-56d5-4867-ac9a-d1524fbddec4",
+    "claude_pid": "1106354",
+    "ancestry": [
+     "1112797:python3",
+     "1112796:sh",
+     "1106354:claude",
+     "1105458:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n1105459\nlinux-starttime=165273005 cmdline-hex=636c61756465002d2d6d6f64656c006861696b75002d2d73657474696e672d736f75726365730070726f6a656374002d2d73657474696e6773002f746d702f666d2d6c61622e6c66697635706f642f73657474696e67732e6a736f6e002d2d7374726963742d6d63702d636f6e66696700\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=8 owner_pid=1110229 outcome=failed updated_at=1793061278\nlinux-starttime=165273777 cmdline-hex=62617368002f746d702f666d2d6c61622e6c66697635706f642f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "5b43a06c963c",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "7d6dcf83e311",
+      ".supervision-host.log": "b832122ff382",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "guard": {
+     "rc": 0,
+     "stdout": "{\"systemMessage\":\"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 1105459). Allowing this turn to end safely; the owning session must restore supervision. If this is a second process resuming the owner conversation, exit it; otherwise restart the main session.\"}\n",
+     "stderr": ""
+    },
+    "owned_by_self": false,
+    "autoarm": {
+     "rc": 0,
+     "stdout": "",
+     "stderr": ""
+    },
+    "after": {
+     "lock": "1105459\n",
+     "lock_session": "b51103d2-56d5-4867-ac9a-d1524fbddec4\n1105459\nlinux-starttime=165273005 cmdline-hex=636c61756465002d2d6d6f64656c006861696b75002d2d73657474696e672d736f75726365730070726f6a656374002d2d73657474696e6773002f746d702f666d2d6c61622e6c66697635706f642f73657474696e67732e6a736f6e002d2d7374726963742d6d63702d636f6e66696700\n",
+     "lease": "main\t1105459\t100\n",
+     "epoch": "epoch=8 owner_pid=1110229 outcome=failed updated_at=1793061278\nlinux-starttime=165273777 cmdline-hex=62617368002f746d702f666d2d6c61622e6c66697635706f642f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "5b43a06c963c",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "ef2c6ffabf10",
+      ".lock": "2bec6e211aee",
+      ".lock-session": "7d6dcf83e311",
+      ".supervision-host.log": "b832122ff382",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  }
+ ],
+ "claude_version": "2.1.311 (Claude Code)",
+ "upgraded_bin_to": "/home/liam/.no-mistakes/worktrees/9460a12c9cc4/01M5XAHZ5D2GH3072B28VMZS3S/bin",
+ "probe_files": [
+  "1105459-startup.json",
+  "1106354-resume.json",
+  "1106354-startup.json",
+  "stop-owner-arm.json",
+  "stop-owner-noarm.json",
+  "stop-second-after-upgrade.json",
+  "stop-second-resumed.json"
+ ]
+}

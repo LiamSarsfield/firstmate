@@ -1,0 +1,808 @@
+{
+ "label": "base-46df1608",
+ "bin": "/tmp/fm-base.p5lzbV/bin",
+ "steps": [
+  {
+   "name": "owner SessionStart acquires the lock and records id+publisher+identity",
+   "ok": false,
+   "observed": "rc=0 lock=907544 sidecar=['fa763d65-fd3d-4a4a-8575-433653187039']",
+   "detail": {
+    "event": "SessionStart",
+    "source": "startup",
+    "payload_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "env_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "claude_pid": "907544",
+    "ancestry": [
+     "907977:python3",
+     "907976:sh",
+     "907544:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": null,
+     "lock_session": null,
+     "lease": null,
+     "epoch": null,
+     "hashes": {
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "fm_lock": {
+     "rc": 0,
+     "stdout": "lock acquired: harness pid 907544\n",
+     "stderr": ""
+    },
+    "after": {
+     "lock": "907544\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": null,
+     "epoch": null,
+     "hashes": {
+      ".lock": "33a7334fb694",
+      ".lock-session": "e1e2fd203c43",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "owner Stop guard treats the owner as owner (no foreign-owner diagnostic)",
+   "ok": true,
+   "observed": "owned_by_self=True guard rc=0 foreign=no",
+   "detail": {
+    "event": "UserPromptSubmit",
+    "source": null,
+    "payload_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "env_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "claude_pid": "907544",
+    "ancestry": [
+     "908588:python3",
+     "908587:sh",
+     "907544:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "907544\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t907544\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=907544 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "0e8657c3e209",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "980fecfe41db",
+      ".lock": "33a7334fb694",
+      ".lock-session": "e1e2fd203c43",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "guard": {
+     "rc": 0,
+     "stdout": "",
+     "stderr": ""
+    },
+    "owned_by_self": true,
+    "after": {
+     "lock": "907544\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t907544\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=907544 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "0e8657c3e209",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "980fecfe41db",
+      ".lock": "33a7334fb694",
+      ".lock-session": "e1e2fd203c43",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "second session start is refused (different id, no remedy line)",
+   "ok": true,
+   "observed": "rc=1 stderr='error: another live firstmate session holds the lock (pid 907544, session fa763d65-fd3d-4a4a-8575-433653187039); operate read-only until resolved'",
+   "detail": {
+    "event": "SessionStart",
+    "source": "startup",
+    "payload_session_id": "a7b39819-0efd-47d5-868f-690db1fa8e18",
+    "env_session_id": "a7b39819-0efd-47d5-868f-690db1fa8e18",
+    "claude_pid": "909127",
+    "ancestry": [
+     "909196:python3",
+     "909195:sh",
+     "909127:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "907544\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t907544\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=907544 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "0e8657c3e209",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "980fecfe41db",
+      ".lock": "33a7334fb694",
+      ".lock-session": "e1e2fd203c43",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "fm_lock": {
+     "rc": 1,
+     "stdout": "",
+     "stderr": "error: another live firstmate session holds the lock (pid 907544, session fa763d65-fd3d-4a4a-8575-433653187039); operate read-only until resolved\n"
+    },
+    "after": {
+     "lock": "907544\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t907544\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=907544 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "0e8657c3e209",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "980fecfe41db",
+      ".lock": "33a7334fb694",
+      ".lock-session": "e1e2fd203c43",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "second session Stop (different id): foreign diagnostic without remedy, auto-arm inert",
+   "ok": true,
+   "observed": "owned_by_self=False guard rc=0 autoarm rc=0 unchanged=True",
+   "detail": {
+    "event": "UserPromptSubmit",
+    "source": null,
+    "payload_session_id": "a7b39819-0efd-47d5-868f-690db1fa8e18",
+    "env_session_id": "a7b39819-0efd-47d5-868f-690db1fa8e18",
+    "claude_pid": "909127",
+    "ancestry": [
+     "909667:python3",
+     "909665:sh",
+     "909127:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "907544\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t907544\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=907544 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "0e8657c3e209",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "980fecfe41db",
+      ".lock": "33a7334fb694",
+      ".lock-session": "e1e2fd203c43",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "guard": {
+     "rc": 0,
+     "stdout": "{\"systemMessage\":\"FIRSTMATE SUPERVISION IS OWNED BY ANOTHER LIVE SESSION: this read-only session cannot and should not arm or repair the watcher (lock owner pid 907544). Allowing this turn to end safely; the owning session must restore supervision.\"}\n",
+     "stderr": ""
+    },
+    "owned_by_self": false,
+    "autoarm": {
+     "rc": 0,
+     "stdout": "",
+     "stderr": ""
+    },
+    "after": {
+     "lock": "907544\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t907544\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=907544 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "0e8657c3e209",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "980fecfe41db",
+      ".lock": "33a7334fb694",
+      ".lock-session": "e1e2fd203c43",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "in-session /resume <owner-id> while owner lives: lock refused with remedy, nothing moved",
+   "ok": false,
+   "observed": "id_matches_owner=True rc=0 stderr='' changed={'.lock': '909127\\n', '.lease-demo': 'main\\t909127\\t100\\n', '.claude-autoarm-epoch': 'epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=909127 recovery_generation=g1\\nidentity-1\\n'}",
+   "detail": {
+    "event": "SessionStart",
+    "source": "resume",
+    "payload_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "env_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "claude_pid": "909127",
+    "ancestry": [
+     "910266:python3",
+     "910265:sh",
+     "909127:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "907544\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t907544\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=907544 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "0e8657c3e209",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "980fecfe41db",
+      ".lock": "33a7334fb694",
+      ".lock-session": "e1e2fd203c43",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "fm_lock": {
+     "rc": 0,
+     "stdout": "lock acquired: harness pid 909127\n",
+     "stderr": ""
+    },
+    "after": {
+     "lock": "909127\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t909127\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=909127 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "57a95fb1231e",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "4c6357de100a",
+      ".lock": "b209af7dfd1e",
+      ".lock-session": "e1e2fd203c43",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "resumed second Stop: foreign diagnostic + remedy, auto-arm inert, lock/lease/rewake unchanged",
+   "ok": false,
+   "observed": "owned_by_self=True hook_env_id_matches_owner=True guard rc=0 foreign=False remedy=False autoarm rc=124 changed={'.lock': '909127\\n', '.lease-demo': 'main\\t909127\\t100\\n', '.claude-autoarm-epoch': 'epoch=8 owner_pid=911415 outcome=failed updated_at=1793060740\\nlinux-starttime=165218946 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\\n'}",
+   "detail": {
+    "event": "UserPromptSubmit",
+    "source": null,
+    "payload_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "env_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "claude_pid": "909127",
+    "ancestry": [
+     "911071:python3",
+     "911068:sh",
+     "909127:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "909127\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t909127\t100\n",
+     "epoch": "epoch=7 owner_pid=1 outcome=rewake updated_at=1 session_pid=909127 recovery_generation=g1\nidentity-1\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "57a95fb1231e",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "4c6357de100a",
+      ".lock": "b209af7dfd1e",
+      ".lock-session": "e1e2fd203c43",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "guard": {
+     "rc": 0,
+     "stdout": "",
+     "stderr": ""
+    },
+    "owned_by_self": true,
+    "autoarm": {
+     "rc": 124,
+     "stdout": "",
+     "stderr": "firstmate watcher auto-arm INTERRUPTED by TERM - the Stop-owned automatic supervision mechanism did not reach a terminal watcher outcome.\nDo not launch a manual background arm from this notice; investigate the automatic Stop hook and watcher startup before ending blind.\n"
+    },
+    "after": {
+     "lock": "909127\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t909127\t100\n",
+     "epoch": "epoch=8 owner_pid=911415 outcome=failed updated_at=1793060740\nlinux-starttime=165218946 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "67e9dad16476",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "4c6357de100a",
+      ".lock": "b209af7dfd1e",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "a620f646c61c",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watcher-down": "8ac05de90f16",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "new process `claude --resume <owner-id>` while owner lives: refused with remedy, nothing moved",
+   "ok": false,
+   "observed": "source=resume id_matches_owner=True rc=0 changed={'.lock': '916973\\n', '.lease-demo': 'main\\t916973\\t100\\n', '.claude-autoarm-epoch': 'epoch=8 owner_pid=911415 outcome=failed updated_at=1793060740\\nlinux-starttime=165218946 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\\n'}",
+   "detail": {
+    "event": "SessionStart",
+    "source": "resume",
+    "payload_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "env_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "claude_pid": "916973",
+    "ancestry": [
+     "917035:python3",
+     "917034:sh",
+     "916973:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "909127\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t909127\t100\n",
+     "epoch": "epoch=8 owner_pid=911415 outcome=failed updated_at=1793060740\nlinux-starttime=165218946 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "67e9dad16476",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "4c6357de100a",
+      ".lock": "b209af7dfd1e",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "a620f646c61c",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watcher-down": "8ac05de90f16",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "fm_lock": {
+     "rc": 0,
+     "stdout": "lock acquired: harness pid 916973\n",
+     "stderr": ""
+    },
+    "after": {
+     "lock": "916973\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t916973\t100\n",
+     "epoch": "epoch=8 owner_pid=911415 outcome=failed updated_at=1793060740\nlinux-starttime=165218946 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "67e9dad16476",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "3dd1be1916ac",
+      ".lock": "1549c3221545",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "a620f646c61c",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watcher-down": "8ac05de90f16",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "`--resume` process Stop: foreign diagnostic + remedy, auto-arm inert",
+   "ok": false,
+   "observed": "owned_by_self=True guard rc=0 autoarm rc=2 changed={'.lock': '916973\\n', '.lease-demo': 'main\\t916973\\t100\\n', '.claude-autoarm-epoch': 'epoch=9 owner_pid=918063 outcome=rewake updated_at=1793060745 session_pid=916973 recovery_generation=912081.1793060740.Ezh2Qr\\nlinux-starttime=165220747 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\\n'}",
+   "detail": {
+    "event": "UserPromptSubmit",
+    "source": null,
+    "payload_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "env_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "claude_pid": "916973",
+    "ancestry": [
+     "917743:python3",
+     "917742:sh",
+     "916973:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "916973\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t916973\t100\n",
+     "epoch": "epoch=8 owner_pid=911415 outcome=failed updated_at=1793060740\nlinux-starttime=165218946 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "67e9dad16476",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "3dd1be1916ac",
+      ".lock": "1549c3221545",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "a620f646c61c",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watcher-down": "8ac05de90f16",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "guard": {
+     "rc": 0,
+     "stdout": "",
+     "stderr": ""
+    },
+    "owned_by_self": true,
+    "autoarm": {
+     "rc": 2,
+     "stdout": "",
+     "stderr": "firstmate watcher wake - one supervision event needs a handling turn now.\ncheck: rearm-resurface\nRun bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.\n"
+    },
+    "after": {
+     "lock": "916973\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t916973\t100\n",
+     "epoch": "epoch=9 owner_pid=918063 outcome=rewake updated_at=1793060745 session_pid=916973 recovery_generation=912081.1793060740.Ezh2Qr\nlinux-starttime=165220747 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "2853c7aad004",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".heartbeat-streak": "9a271f2a916b",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "3dd1be1916ac",
+      ".lock": "1549c3221545",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "848aebbba9cd",
+      ".turnend-claude-blocks": "c3a937da8df0",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watch-cycle-exits.log": "042bf6b9b55e",
+      ".watch-deliveries.log": "32bd99da9f7b",
+      ".watcher-down": "678c5aab6059",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "new process `claude --continue` into the owner conversation: refused with remedy, nothing moved",
+   "ok": false,
+   "observed": "source=resume id_matches_owner=True rc=0 changed={'.lock': '920950\\n', '.lease-demo': 'main\\t920950\\t100\\n', '.claude-autoarm-epoch': 'epoch=9 owner_pid=918063 outcome=rewake updated_at=1793060745 session_pid=920950 recovery_generation=912081.1793060740.Ezh2Qr\\nlinux-starttime=165220747 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\\n'}",
+   "detail": {
+    "event": "SessionStart",
+    "source": "resume",
+    "payload_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "env_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "claude_pid": "920950",
+    "ancestry": [
+     "921749:python3",
+     "921747:sh",
+     "920950:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "916973\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t916973\t100\n",
+     "epoch": "epoch=9 owner_pid=918063 outcome=rewake updated_at=1793060745 session_pid=916973 recovery_generation=912081.1793060740.Ezh2Qr\nlinux-starttime=165220747 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "2853c7aad004",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".heartbeat-streak": "9a271f2a916b",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "3dd1be1916ac",
+      ".lock": "1549c3221545",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "848aebbba9cd",
+      ".turnend-claude-blocks": "c3a937da8df0",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watch-cycle-exits.log": "042bf6b9b55e",
+      ".watch-deliveries.log": "32bd99da9f7b",
+      ".watcher-down": "678c5aab6059",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "fm_lock": {
+     "rc": 0,
+     "stdout": "lock acquired: harness pid 920950\n",
+     "stderr": ""
+    },
+    "after": {
+     "lock": "920950\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t920950\t100\n",
+     "epoch": "epoch=9 owner_pid=918063 outcome=rewake updated_at=1793060745 session_pid=920950 recovery_generation=912081.1793060740.Ezh2Qr\nlinux-starttime=165220747 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "ef126cb68728",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".heartbeat-streak": "9a271f2a916b",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "7728f0b878da",
+      ".lock": "24f509ba27c6",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "848aebbba9cd",
+      ".turnend-claude-blocks": "c3a937da8df0",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watch-cycle-exits.log": "042bf6b9b55e",
+      ".watch-deliveries.log": "32bd99da9f7b",
+      ".watcher-down": "678c5aab6059",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "`--continue` process Stop: foreign diagnostic + remedy, auto-arm inert",
+   "ok": false,
+   "observed": "owned_by_self=True guard rc=0 autoarm rc=124 changed={'.lock': '920950\\n', '.lease-demo': 'main\\t920950\\t100\\n', '.claude-autoarm-epoch': 'epoch=10 owner_pid=923944 outcome=failed-suppressed updated_at=1793060763\\nlinux-starttime=165221268 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\\n'}",
+   "detail": {
+    "event": "UserPromptSubmit",
+    "source": null,
+    "payload_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "env_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "claude_pid": "920950",
+    "ancestry": [
+     "923580:python3",
+     "923579:sh",
+     "920950:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "920950\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t920950\t100\n",
+     "epoch": "epoch=9 owner_pid=918063 outcome=rewake updated_at=1793060745 session_pid=920950 recovery_generation=912081.1793060740.Ezh2Qr\nlinux-starttime=165220747 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "ef126cb68728",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".heartbeat-streak": "9a271f2a916b",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "7728f0b878da",
+      ".lock": "24f509ba27c6",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "848aebbba9cd",
+      ".turnend-claude-blocks": "c3a937da8df0",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watch-cycle-exits.log": "042bf6b9b55e",
+      ".watch-deliveries.log": "32bd99da9f7b",
+      ".watcher-down": "678c5aab6059",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "guard": {
+     "rc": 0,
+     "stdout": "",
+     "stderr": ""
+    },
+    "owned_by_self": true,
+    "autoarm": {
+     "rc": 124,
+     "stdout": "",
+     "stderr": ""
+    },
+    "after": {
+     "lock": "920950\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t920950\t100\n",
+     "epoch": "epoch=10 owner_pid=923944 outcome=failed-suppressed updated_at=1793060763\nlinux-starttime=165221268 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "8d1583254c08",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".heartbeat-streak": "9a271f2a916b",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "7728f0b878da",
+      ".lock": "24f509ba27c6",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "1f43a6b1e9ba",
+      ".turnend-claude-blocks": "d244a767d381",
+      ".watch-arm-output.FP0Yde": "e3b0c44298fc",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watch-cycle-exits.log": "042bf6b9b55e",
+      ".watch-deliveries.log": "32bd99da9f7b",
+      ".watcher-down": "678c5aab6059",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "owner /clear keeps ownership: rc 0, lock pid unchanged, sidecar re-keyed to the new id",
+   "ok": false,
+   "observed": "rc=1 new_id=True lock=920950 sidecar_id_is_new=False",
+   "detail": {
+    "event": "SessionStart",
+    "source": "clear",
+    "payload_session_id": "3c0c97d9-e2aa-4b96-bd54-041578a9c1e3",
+    "env_session_id": "3c0c97d9-e2aa-4b96-bd54-041578a9c1e3",
+    "claude_pid": "907544",
+    "ancestry": [
+     "929245:python3",
+     "929244:sh",
+     "907544:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "920950\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t920950\t100\n",
+     "epoch": "epoch=10 owner_pid=923944 outcome=failed-suppressed updated_at=1793060763\nlinux-starttime=165221268 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "8d1583254c08",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".heartbeat-streak": "9a271f2a916b",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "7728f0b878da",
+      ".lock": "24f509ba27c6",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "1f43a6b1e9ba",
+      ".turnend-claude-blocks": "d244a767d381",
+      ".watch-arm-output.FP0Yde": "e3b0c44298fc",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watch-cycle-exits.log": "042bf6b9b55e",
+      ".watch-deliveries.log": "32bd99da9f7b",
+      ".watcher-down": "678c5aab6059",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "fm_lock": {
+     "rc": 1,
+     "stdout": "",
+     "stderr": "error: another live firstmate session holds the lock (pid 920950, session fa763d65-fd3d-4a4a-8575-433653187039); operate read-only until resolved\n"
+    },
+    "after": {
+     "lock": "920950\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t920950\t100\n",
+     "epoch": "epoch=10 owner_pid=923944 outcome=failed-suppressed updated_at=1793060763\nlinux-starttime=165221268 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "8d1583254c08",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".heartbeat-streak": "9a271f2a916b",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "7728f0b878da",
+      ".lock": "24f509ba27c6",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "1f43a6b1e9ba",
+      ".turnend-claude-blocks": "d244a767d381",
+      ".watch-arm-output.FP0Yde": "e3b0c44298fc",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watch-cycle-exits.log": "042bf6b9b55e",
+      ".watch-deliveries.log": "32bd99da9f7b",
+      ".watcher-down": "678c5aab6059",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  },
+  {
+   "name": "after the owner exits, an orderly restart (`claude --resume <id>`) acquires the lock",
+   "ok": true,
+   "observed": "rc=0 lock=929501 restart_pid=929501",
+   "detail": {
+    "event": "SessionStart",
+    "source": "resume",
+    "payload_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "env_session_id": "fa763d65-fd3d-4a4a-8575-433653187039",
+    "claude_pid": "929501",
+    "ancestry": [
+     "929562:python3",
+     "929561:sh",
+     "929501:claude",
+     "907543:tmux: server",
+     "10925:systemd"
+    ],
+    "before": {
+     "lock": "920950\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t920950\t100\n",
+     "epoch": "epoch=10 owner_pid=923944 outcome=failed-suppressed updated_at=1793060763\nlinux-starttime=165221268 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "8d1583254c08",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".heartbeat-streak": "9a271f2a916b",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "7728f0b878da",
+      ".lock": "24f509ba27c6",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "1f43a6b1e9ba",
+      ".turnend-claude-blocks": "d244a767d381",
+      ".watch-arm-output.FP0Yde": "e3b0c44298fc",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watch-cycle-exits.log": "042bf6b9b55e",
+      ".watch-deliveries.log": "32bd99da9f7b",
+      ".watcher-down": "678c5aab6059",
+      "task.meta": "809a28e5c7cf"
+     }
+    },
+    "fm_lock": {
+     "rc": 0,
+     "stdout": "lock acquired: harness pid 929501\n",
+     "stderr": ""
+    },
+    "after": {
+     "lock": "929501\n",
+     "lock_session": "fa763d65-fd3d-4a4a-8575-433653187039\n",
+     "lease": "main\t929501\t100\n",
+     "epoch": "epoch=10 owner_pid=923944 outcome=failed-suppressed updated_at=1793060763\nlinux-starttime=165221268 cmdline-hex=62617368002f746d702f666d2d6c61622e71616b75777039712f686f6d652f62696e2f666d2d636c617564652d73746f702d6175746f61726d2e736800\n",
+     "hashes": {
+      ".claude-autoarm-epoch": "8d1583254c08",
+      ".claude-autoarm-failure-notified": "e3b0c44298fc",
+      ".heartbeat-streak": "9a271f2a916b",
+      ".inactive-outcome-reconcile": "150e1e54b7b4",
+      ".last-check": "e3b0c44298fc",
+      ".last-heartbeat": "e3b0c44298fc",
+      ".last-watcher-beat": "e3b0c44298fc",
+      ".lease-demo": "9ad365540433",
+      ".lock": "8666d862dbd9",
+      ".lock-session": "e1e2fd203c43",
+      ".secondmate-liveness-tick": "e3b0c44298fc",
+      ".supervision-host.log": "1f43a6b1e9ba",
+      ".turnend-claude-blocks": "d244a767d381",
+      ".watch-arm-output.FP0Yde": "e3b0c44298fc",
+      ".watch-arm-output.vCV1B8": "e3b0c44298fc",
+      ".watch-cycle-exits.log": "042bf6b9b55e",
+      ".watch-deliveries.log": "32bd99da9f7b",
+      ".watcher-down": "678c5aab6059",
+      "task.meta": "809a28e5c7cf"
+     }
+    }
+   }
+  }
+ ],
+ "claude_version": "2.1.311 (Claude Code)",
+ "pane_second_after_resume": " \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Claude Code v2.1.311\n\u259d\u259c\u2588\u2588\u2588\u2588\u2588\u2588\u2580  Haiku 5.5 \u00b7 API Usage Billing\n \u259d\u259d   \u259d\u259d   /tmp/fm-lab.qakuwp9q/home\n\n\n!  printf LOCK_RESUME_PROBE\n  \u23bf \u00a0LOCK_RESUME_PROBE\n  \u23bf \u00a0Not logged in \u00b7 Please run /login\n\n\u273b Worked for 0s \u00b7 done 12:25 AM\n\n\u276f STOPCHECK owner noarm\n  \u23bf \u00a0Not logged in \u00b7 Please run /login\n\n\u273b Worked for 1s \u00b7 done 12:25 AM\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f5\u23f5 auto mode on (shift+tab to cycle) \u00b7 \u2190 for agents                                                                               Not logged in \u00b7 Run /login\n                                                                                                                                            \u25d0 medium \u00b7 /effort\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+ "probe_files": [
+  "907544-clear.json",
+  "907544-startup.json",
+  "909127-resume.json",
+  "909127-startup.json",
+  "916973-resume.json",
+  "920950-resume.json",
+  "929501-resume.json",
+  "stop-fourth.json",
+  "stop-owner.json",
+  "stop-second-pre.json",
+  "stop-second-resumed.json",
+  "stop-third.json"
+ ]
+}

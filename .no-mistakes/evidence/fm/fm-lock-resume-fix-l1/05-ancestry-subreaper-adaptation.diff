@@ -1,0 +1,20 @@
+888c888
+<   while [ "$i" -lt 200 ] && [ "$(ps -o ppid= -p $$ 2>/dev/null | tr -d ' ')" != 1 ]; do
+---
+>   while [ "$i" -lt 200 ] && [ "$(ps -o ppid= -p $$ 2>/dev/null | tr -d ' ')" != 1 ] && [ "$(ps -o ppid= -p $$ 2>/dev/null | tr -d ' ')" != 10925 ]; do
+901c901
+< while [ "$i" -lt 200 ] && [ "$(ps -o ppid= -p $$ 2>/dev/null | tr -d ' ')" != 1 ]; do
+---
+> while [ "$i" -lt 200 ] && [ "$(ps -o ppid= -p $$ 2>/dev/null | tr -d ' ')" != 1 ] && [ "$(ps -o ppid= -p $$ 2>/dev/null | tr -d ' ')" != 10925 ]; do
+1025c1025
+< while [ "$i" -lt 200 ] && [ "$(ps -o ppid= -p $$ 2>/dev/null | tr -d ' ')" != 1 ]; do
+---
+> while [ "$i" -lt 200 ] && [ "$(ps -o ppid= -p $$ 2>/dev/null | tr -d ' ')" != 1 ] && [ "$(ps -o ppid= -p $$ 2>/dev/null | tr -d ' ')" != 10925 ]; do
+1203c1203
+<   while [ "$i" -lt 200 ] && { kill -0 "$daemon" 2>/dev/null || [ "$(ps -o ppid= -p "$ptyhost" 2>/dev/null | tr -d ' ')" != 1 ]; }; do
+---
+>   while [ "$i" -lt 200 ] && { kill -0 "$daemon" 2>/dev/null || [ "$(ps -o ppid= -p "$ptyhost" 2>/dev/null | tr -d ' ')" != 1 ] && [ "$(ps -o ppid= -p "$ptyhost" 2>/dev/null | tr -d ' ')" != 10925 ]; }; do
+1207c1207
+<   [ "$(ps -o ppid= -p "$ptyhost" 2>/dev/null | tr -d ' ')" = 1 ] || fail "the pty-host was not reparented to init after the daemon ended"
+---
+>   [ "$(ps -o ppid= -p "$ptyhost" 2>/dev/null | tr -d ' ')" = 1 ] || [ "$(ps -o ppid= -p "$ptyhost" 2>/dev/null | tr -d ' ')" = 10925 ] || fail "the pty-host was not reparented to init after the daemon ended"

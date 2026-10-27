@@ -1,0 +1,6 @@
+harness: 2.1.311 (Claude Code)
+ok - 2.1.311 (Claude Code): second live resume refused; owner /clear retained ownership
+
+real	0m4.250s
+user	0m0.054s
+sys	0m0.089s
