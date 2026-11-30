@@ -1,0 +1,138 @@
+=== S1 base d03dcbc1: fired+handled watch, then arm same name (reproduce issue #8880) ===
+  outcome 1 classify: fired
+handled: when-s1 1
+  state/when: when-s1.fired when-s1.spec when-s1.trust 
+$ fm-procevent-when.sh arm s1 --interval 0.1 --stable 1 --condition <scratch>/cond.sh <scratch>/trigger --action <scratch>/act.sh <scratch>/base-s1.log
+error: watch already exists or left state behind: <scratch>/lab-base/state/when/when-s1.spec (retire it first)
+[exit 1]
+  CHECK ok: base refuses the re-arm (the reported failure)
+
+=== S2 target: fired+handled watch arms again in one command and fires once more ===
+$ fm-procevent-when.sh arm s2 --interval 0.1 --stable 1 --condition <scratch>/cond.sh <scratch>/trigger --action <scratch>/act.sh <scratch>/s2.log
+armed: when-s2
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+[exit 0]
+  outcome 1 classify: fired
+handled: when-s2 1
+  state/when: when-s2.fired when-s2.spec when-s2.trust 
+$ fm-procevent-when.sh arm s2 --interval 0.1 --stable 1 --condition <scratch>/cond.sh <scratch>/trigger --action <scratch>/act.sh <scratch>/s2.log
+armed: when-s2
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+[exit 0]
+  CHECK ok: arm of the finished name succeeds with no retire
+  state/when: when-s2.spec when-s2.trust 
+  outcome 2 classify: fired
+  CHECK ok: the re-armed watch fired the action exactly once more (2 total)
+
+=== S3 adversarial: fired watch whose outcome 2 is captured but NOT handled is refused ===
+$ fm-procevent-when.sh arm s2 --interval 0.1 --stable 1 --condition <scratch>/cond.sh <scratch>/trigger --action <scratch>/act.sh <scratch>/s2.log
+error: watch already exists or left state behind: <scratch>/lab/state/when/when-s2.spec (retire it first)
+[exit 1]
+  CHECK ok: arm refused while an outcome is unhandled
+  CHECK ok: refused arm keeps spec and fired marker
+
+=== S4 action-failed outcome (fired marker left) -> handled -> arm clears it ===
+  state/when: when-s4.fired when-s4.spec when-s4.trust 
+  CHECK ok: an action-failed outcome leaves a fired marker (SKILL claim)
+  outcome 1 classify: action-failed
+handled: when-s4 1
+$ fm-procevent-when.sh arm s4 --interval 0.1 --stable 1 --condition true --action <scratch>/act.sh <scratch>/s4.log
+armed: when-s4
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+[exit 0]
+  CHECK ok: arm of a handled action-failed watch succeeds
+  outcome 2 classify: fired
+  CHECK ok: re-armed watch ran the action once more
+
+=== S5 ambiguous: runner killed after claiming the fire, restart reports ambiguous, handled -> arm clears ===
+  registered after kill: yes
+  outcome 1 classify: ambiguous
+  CHECK ok: restart after a claimed fire reports ambiguous
+  CHECK ok: the action was never run a second time
+$ fm-procevent-when.sh arm s5 --interval 0.1 --stable 1 --condition true --action <scratch>/act.sh <scratch>/s5.log
+armed: when-s5
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+[exit 0]
+  CHECK ok: arm of a handled ambiguous watch succeeds
+  CHECK ok: re-armed watch ran the action once more
+
+=== S6 adversarial: never-fired (deadline expired, never-true) handled watch still needs retire ===
+  outcome 1 classify: never-true
+handled: when-s6 1
+  state/when: when-s6.spec when-s6.trust 
+$ fm-procevent-when.sh arm s6 --interval 0.1 --condition false --action <scratch>/act.sh <scratch>/s6.log
+error: watch already exists or left state behind: <scratch>/lab/state/when/when-s6.spec (retire it first)
+[exit 1]
+  CHECK ok: never-fired handled watch is refused
+$ fm-procevent-when.sh retire s6
+retired: when-s6
+retired: when-s6
+[exit 0]
+$ fm-procevent-when.sh arm s6 --interval 0.1 --condition false --action <scratch>/act.sh <scratch>/s6.log
+armed: when-s6
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+[exit 0]
+  CHECK ok: after retire the name arms
+
+=== S7 adversarial: fired watch still registered (action running) is refused ===
+  state/when: when-s7.fired when-s7.spec when-s7.trust 
+  registered: yes
+$ fm-procevent-when.sh arm s7 --interval 0.1 --stable 1 --condition true --action <scratch>/act.sh <scratch>/s7.log
+error: watch already exists or left state behind: <scratch>/lab/state/when/when-s7.spec (retire it first)
+[exit 1]
+  CHECK ok: arm refused while the fired watch is still registered
+  CHECK ok: refused arm keeps the spec
+
+=== S8 adversarial: fire claimed, registration dropped before capture (generic retire mid-action) ===
+retired: when-s8
+  state/when: when-s8.fired when-s8.spec when-s8.trust 
+  results: 0
+$ fm-procevent-when.sh arm s8 --interval 0.1 --stable 1 --condition true --action <scratch>/act.sh <scratch>/s8.log
+error: watch already exists or left state behind: <scratch>/lab/state/when/when-s8.spec (retire it first)
+[exit 1]
+  CHECK ok: arm refused for a fire whose outcome was never captured
+  CHECK ok: refused arm keeps the fired marker
+$ fm-procevent-when.sh retire s8
+warning: the action had fired but no outcome was captured; verify its effect manually
+retired: when-s8
+retired: when-s8
+[exit 0]
+
+=== S9 adversarial: concurrent arms of a finished watch, 5 rounds (source lock) ===
+  round 1: rc a=1 b=0 | loser: error: watch already exists or left state behind: <scratch>/lab/state/when/when-s9.spec (retire it first)
+  CHECK ok: round 1: exactly one concurrent arm succeeds
+  CHECK ok: round 1: exactly one fire per round (2 total)
+  round 2: rc a=0 b=1 | loser: error: watch already exists or left state behind: <scratch>/lab/state/when/when-s9.spec (retire it first)
+  CHECK ok: round 2: exactly one concurrent arm succeeds
+  CHECK ok: round 2: exactly one fire per round (3 total)
+  round 3: rc a=1 b=0 | loser: error: watch already exists or left state behind: <scratch>/lab/state/when/when-s9.spec (retire it first)
+  CHECK ok: round 3: exactly one concurrent arm succeeds
+  CHECK ok: round 3: exactly one fire per round (4 total)
+  round 4: rc a=0 b=1 | loser: error: watch already exists or left state behind: <scratch>/lab/state/when/when-s9.spec (retire it first)
+  CHECK ok: round 4: exactly one concurrent arm succeeds
+  CHECK ok: round 4: exactly one fire per round (5 total)
+  round 5: rc a=1 b=0 | loser: error: watch already exists or left state behind: <scratch>/lab/state/when/when-s9.spec (retire it first)
+  CHECK ok: round 5: exactly one concurrent arm succeeds
+  CHECK ok: round 5: exactly one fire per round (6 total)
+
+=== S10 finished watch + unavailable action: arm dies without clearing the records ===
+$ fm-procevent-when.sh arm s10 --interval 0.1 --stable 1 --condition true --action <scratch>/no-such-action
+error: action executable is unavailable: <scratch>/no-such-action
+[exit 1]
+  CHECK ok: arm with an unavailable action fails
+  CHECK ok: spec, trust and fired marker are untouched
+$ fm-procevent-when.sh arm s10 --interval 0.1 --stable 1 --condition false --action <scratch>/act.sh <scratch>/s10.log
+armed: when-s10
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+[exit 0]
+  CHECK ok: a later valid arm still clears and arms
+
+=== teardown ===
+leftover runner processes: 6
+TOTAL FAILED CHECKS: 0
